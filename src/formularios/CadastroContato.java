@@ -168,12 +168,16 @@ public class CadastroContato extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
 
-        if (jTextField1.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(rootPane, "O nome deve ser informado");
+        String texto = jTextField1.getText().trim();
+
+        if (texto.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Digite um código válido.");
             return;
         }
-         ContatoDao dao = new ContatoDao();
-         
+        ContatoDao dao = new ContatoDao();
+        int id = Integer.parseInt(texto);
+        dao.consultar(id);
+
     }//GEN-LAST:event_jButton2ActionPerformed
 
 
