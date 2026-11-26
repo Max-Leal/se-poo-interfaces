@@ -6,29 +6,29 @@ package DAO;
 
 import entidades.Contato;
 import interfaces.ICRUDcontato;
-import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 import javax.swing.JOptionPane;
 import utils.ConectaDB;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 
-public class ContatoDao implements ICRUDcontato{
-    
+public class ContatoDao implements ICRUDcontato {
+
     @Override
-    public Contato inserir(Contato ct) {        
+    public Contato inserir(Contato ct) {
         try {
-                 
+
             String sql = "insert into tb_contatos(nome, email, celular) values (?,?,?)";
             PreparedStatement stm = ConectaDB.getConexao().prepareStatement(sql);
             stm.setString(1, ct.getNome());
             stm.setString(2, ct.getEmail());
             stm.setString(3, ct.getCelular());
             stm.execute();
-            
+
             return ct;
-            
+
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, ex.getMessage());
         }
@@ -47,28 +47,46 @@ public class ContatoDao implements ICRUDcontato{
 
     @Override
     public Contato consultar(int id) {
+        Contato ct = new Contato();
         try {
-            Connection conn = ConectaDB.getConexao();
-            
-            
             String sql = "select * from tb_contatos where id = ?";
             PreparedStatement stm = ConectaDB.getConexao().prepareStatement(sql);
             stm.setInt(1, id);
-            
             ResultSet rs = stm.executeQuery();
-            Contato contato = new Contato(rs.getInt("id"),rs.getString("nome"),rs.getString("email"),rs.getString("celular"));
-            
-            return contato;
-            
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+            if(rs.next()){
+                ct.setId(rs.getInt("id"));
+                ct.setNome(rs.getString("nome"));
+                ct.setEmail(rs.getString("email"));
+                ct.setCelular(rs.getString("celular"));
+           }
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex.getMessage());
         }
-        return null;
+        return ct;
     }
 
     @Override
     public List<Contato> consultar() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+
+        List<Contato> lista = new ArrayList<Contato>();
+        try {
+            String sql = "select * from tb_contatos";
+            PreparedStatement stm = ConectaDB.getConexao().prepareStatement(sql);
+
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                   Contato ct = new Contato();
+                   ct.setId(rs.getInt("id"));
+                   ct.setNome(rs.getString("nome"));
+                   ct.setEmail(rs.getString("email"));
+                   ct.setCelular(rs.getString("celular"));
+                   lista.add(ct);
+            }
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+        return lista;
     }
     //inserir
     //alterar
