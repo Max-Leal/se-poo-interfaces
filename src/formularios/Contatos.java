@@ -214,14 +214,20 @@ public class Contatos extends javax.swing.JFrame {
         int id = Integer.parseInt(texto);
         Contato c = dao.consultar(id);
 
-        DefaultTableModel modelo = (DefaultTableModel) tabelaContatos.getModel();
-        modelo.setRowCount(0);
+        if (c == null) {
+            preencherTabela();
+            JOptionPane.showMessageDialog(rootPane, "Nenhum contato com o id: "+id);
+        } else {
+            DefaultTableModel modelo = (DefaultTableModel) tabelaContatos.getModel();
+            modelo.setRowCount(0);
 
-        modelo.addRow(new Object[]{
-            c.getId(),
-            c.getNome(),
-            c.getEmail(),
-            c.getCelular(),});
+            modelo.addRow(new Object[]{
+                c.getId(),
+                c.getNome(),
+                c.getEmail(),
+                c.getCelular(),});
+        }
+
 
     }//GEN-LAST:event_buscarPorIdActionPerformed
 

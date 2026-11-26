@@ -53,16 +53,18 @@ public class ContatoDao implements ICRUDcontato {
             PreparedStatement stm = ConectaDB.getConexao().prepareStatement(sql);
             stm.setInt(1, id);
             ResultSet rs = stm.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
                 ct.setId(rs.getInt("id"));
                 ct.setNome(rs.getString("nome"));
                 ct.setEmail(rs.getString("email"));
                 ct.setCelular(rs.getString("celular"));
-           }
+                return ct;
+            }
+
         } catch (SQLException ex) {
             throw new RuntimeException(ex.getMessage());
         }
-        return ct;
+        return null;
     }
 
     @Override
@@ -75,12 +77,12 @@ public class ContatoDao implements ICRUDcontato {
 
             ResultSet rs = stm.executeQuery();
             while (rs.next()) {
-                   Contato ct = new Contato();
-                   ct.setId(rs.getInt("id"));
-                   ct.setNome(rs.getString("nome"));
-                   ct.setEmail(rs.getString("email"));
-                   ct.setCelular(rs.getString("celular"));
-                   lista.add(ct);
+                Contato ct = new Contato();
+                ct.setId(rs.getInt("id"));
+                ct.setNome(rs.getString("nome"));
+                ct.setEmail(rs.getString("email"));
+                ct.setCelular(rs.getString("celular"));
+                lista.add(ct);
             }
 
         } catch (SQLException e) {
