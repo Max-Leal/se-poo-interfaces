@@ -16,17 +16,20 @@ import java.util.List;
  */
 public class Contatos extends javax.swing.JFrame {
 
+    private Integer idEditando = null;
+
     /**
      * Creates new form CadastroContato
      */
     public Contatos() {
         initComponents();
         preencherTabela();
+
     }
 
     public void preencherTabela() {
         DefaultTableModel modelo = (DefaultTableModel) tabelaContatos.getModel();
-        modelo.setRowCount(0); // Limpa a tabela antes de adicionar os dados
+        modelo.setRowCount(0);
 
         ContatoDao dao = new ContatoDao();
         List<Contato> lista = dao.consultar();
@@ -49,11 +52,11 @@ public class Contatos extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel2 = new javax.swing.JLabel();
-        jTextFieldNome = new javax.swing.JTextField();
+        nomeField = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        jTextFieldEmail = new javax.swing.JTextField();
+        emailField = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        jTextFieldCelular = new javax.swing.JTextField();
+        celularField = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
@@ -61,12 +64,21 @@ public class Contatos extends javax.swing.JFrame {
         buscarPorId = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         tabelaContatos = new javax.swing.JTable();
+        jLabel6 = new javax.swing.JLabel();
+        deletarPorId = new javax.swing.JButton();
+        alterarPorId = new javax.swing.JButton();
 
-        jLabel2.setText("Informe nome");
+        jLabel2.setText("Nome:");
 
-        jLabel3.setText("Informe email");
+        jLabel3.setText("Email:");
 
-        jLabel4.setText("Informe celular");
+        jLabel4.setText("Celular:");
+
+        celularField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                celularFieldActionPerformed(evt);
+            }
+        });
 
         jButton1.setText("Gravar");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -108,30 +120,61 @@ public class Contatos extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tabelaContatos);
 
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel6.setText("Buscar contato");
+
+        deletarPorId.setText("DeletarId");
+        deletarPorId.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                deletarPorIdActionPerformed(evt);
+            }
+        });
+
+        alterarPorId.setText("AlterarId");
+        alterarPorId.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                alterarPorIdActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(115, 115, 115)
+                .addComponent(jLabel6)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(13, 13, 13)
+                        .addComponent(buscarPorId)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(deletarPorId)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(buscarPorId)))
-                .addGap(12, 12, 12))
+                        .addComponent(alterarPorId)
+                        .addGap(0, 4, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(23, 23, 23)
+                .addContainerGap()
+                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(buscarPorId))
-                .addGap(18, 18, 18)
+                    .addComponent(buscarPorId)
+                    .addComponent(deletarPorId)
+                    .addComponent(alterarPorId))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(44, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -141,41 +184,55 @@ public class Contatos extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(75, 75, 75)
-                        .addComponent(jButton1))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3)
-                            .addComponent(jTextFieldEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
-                            .addComponent(jTextFieldNome)
-                            .addComponent(jTextFieldCelular)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(75, 75, 75)
+                                .addComponent(jButton1))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addContainerGap()
+                                            .addComponent(jLabel3)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                            .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel2)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(emailField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(nomeField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGap(7, 7, 7)
+                                    .addComponent(jLabel4)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(celularField, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(52, 52, 52)
-                        .addComponent(jLabel5)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(38, 38, 38)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextFieldNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextFieldEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextFieldCelular, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(nomeField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(emailField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(celularField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(21, 21, 21)
                 .addComponent(jButton1)
                 .addGap(37, 37, 37))
             .addGroup(layout.createSequentialGroup()
@@ -187,19 +244,37 @@ public class Contatos extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        if (jTextFieldNome.getText().trim().isEmpty()) {
+        if (nomeField.getText().trim().isEmpty()) {
             JOptionPane.showMessageDialog(rootPane, "O nome deve ser informado");
             return;
         }
 
         Contato ct = new Contato();
-        ct.setNome(jTextFieldNome.getText());
-        ct.setEmail(jTextFieldEmail.getText());
-        ct.setCelular(jTextFieldCelular.getText());
+        ct.setNome(nomeField.getText().trim());
+        ct.setEmail(emailField.getText().trim());
+        ct.setCelular(celularField.getText().trim());
 
         ContatoDao dao = new ContatoDao();
-        dao.inserir(ct);
-        JOptionPane.showMessageDialog(rootPane, "Contato cadastrado com sucesso");
+
+        if (idEditando == null) {
+            dao.inserir(ct);
+            JOptionPane.showMessageDialog(rootPane, "Contato cadastrado com sucesso");
+        } else {
+            ct.setId(idEditando);
+            Contato alterado = dao.alterar(ct);
+            if (alterado != null) {
+                JOptionPane.showMessageDialog(rootPane, "Contato alterado com sucesso");
+            } else {
+                JOptionPane.showMessageDialog(rootPane, "Não foi possível alterar o contato");
+            }
+            idEditando = null;
+            jButton1.setText("Gravar");
+        }
+
+        nomeField.setText("");
+        emailField.setText("");
+        celularField.setText("");
+        preencherTabela();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void buscarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarPorIdActionPerformed
@@ -216,7 +291,7 @@ public class Contatos extends javax.swing.JFrame {
 
         if (c == null) {
             preencherTabela();
-            JOptionPane.showMessageDialog(rootPane, "Nenhum contato com o id: "+id);
+            JOptionPane.showMessageDialog(rootPane, "Nenhum contato com o id: " + id);
         } else {
             DefaultTableModel modelo = (DefaultTableModel) tabelaContatos.getModel();
             modelo.setRowCount(0);
@@ -235,20 +310,83 @@ public class Contatos extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
 
+    private void deletarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deletarPorIdActionPerformed
+        String texto = jTextField1.getText().trim();
+
+        if (texto.isEmpty()) {
+            preencherTabela();
+            JOptionPane.showMessageDialog(rootPane, "Contato não encontrado");
+            return;
+        }
+        ContatoDao dao = new ContatoDao();
+        int id = Integer.parseInt(texto);
+        int resposta = JOptionPane.showConfirmDialog(
+                rootPane,
+                "Deseja realmente deletar contato de id: " + id + "? ",
+                "Confirmar exclusão",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (resposta == JOptionPane.YES_OPTION) {
+            dao.deletar(id);
+            preencherTabela();
+            JOptionPane.showMessageDialog(rootPane, "Contato deletado com sucesso!");
+        }
+
+    }//GEN-LAST:event_deletarPorIdActionPerformed
+
+    private void celularFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_celularFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_celularFieldActionPerformed
+
+    private void alterarPorIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_alterarPorIdActionPerformed
+        String texto = jTextField1.getText().trim();
+
+        if (texto.isEmpty()) {
+            preencherTabela();
+            return;
+        }
+
+        int id;
+        try {
+            id = Integer.parseInt(texto);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(rootPane, "Digite um ID numérico válido.");
+            return;
+        }
+
+        ContatoDao dao = new ContatoDao();
+        Contato c = dao.consultar(id);
+
+        if (c == null) {
+            JOptionPane.showMessageDialog(rootPane, "Nenhum contato encontrado com o id: " + id);
+            return;
+        }
+
+        idEditando = c.getId();
+        nomeField.setText(c.getNome());
+        emailField.setText(c.getEmail());
+        celularField.setText(c.getCelular());
+        jButton1.setText("Salvar Alteração");
+    }//GEN-LAST:event_alterarPorIdActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton alterarPorId;
     private javax.swing.JButton buscarPorId;
+    private javax.swing.JTextField celularField;
+    private javax.swing.JButton deletarPorId;
+    private javax.swing.JTextField emailField;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextFieldCelular;
-    private javax.swing.JTextField jTextFieldEmail;
-    private javax.swing.JTextField jTextFieldNome;
+    private javax.swing.JTextField nomeField;
     private javax.swing.JTable tabelaContatos;
     // End of variables declaration//GEN-END:variables
 }

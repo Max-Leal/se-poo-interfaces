@@ -13,6 +13,7 @@ import utils.ConectaDB;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.sql.Connection;
 
 public class ContatoDao implements ICRUDcontato {
 
@@ -37,12 +38,35 @@ public class ContatoDao implements ICRUDcontato {
 
     @Override
     public Contato alterar(Contato ct) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String sql = "update tb_contatos set nome = ?, email = ?, celular = ? where id = ?";
+        try (Connection conn = ConectaDB.getConexao(); PreparedStatement stm = conn.prepareStatement(sql)) {
+
+            stm.setString(1, ct.getNome());
+            stm.setString(2, ct.getEmail());
+            stm.setString(3, ct.getCelular());
+            stm.setInt(4, ct.getId());
+
+            int linhasAfetadas = stm.executeUpdate();
+            if (linhasAfetadas > 0) {
+                return ct;
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, ex.getMessage());
+        }
+        return null;
     }
 
     @Override
     public void deletar(int id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String sql = "delete from tb_contatos where id = ?";
+        try (Connection conn = ConectaDB.getConexao(); PreparedStatement stm = conn.prepareStatement(sql)) {
+
+            stm.setInt(1, id);
+            int linhasAfetadas = stm.executeUpdate();
+
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex.getMessage(), ex);
+        }
     }
 
     @Override
