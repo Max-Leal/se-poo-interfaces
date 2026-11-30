@@ -1,27 +1,32 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entidades;
 
-/**
- *
- * @author max_a_silva
- */
 public class Local {
-    
+
+    private int id;
     private String nome;
     private String endereco;
     private String nomeResponsavel;
     private String celularResponsavel;
     private String emailResponsavel;
 
-    public Local(String nome, String endereco, String nomeResponsavel, String celularResponsavel, String emailResponsavel) {
+    public Local() {
+    }
+
+    public Local(int id, String nome, String endereco, String nomeResponsavel, String celularResponsavel, String emailResponsavel) {
+        this.id = id;
         this.nome = nome;
         this.endereco = endereco;
         this.nomeResponsavel = nomeResponsavel;
         this.celularResponsavel = celularResponsavel;
         this.emailResponsavel = emailResponsavel;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNome() {
@@ -63,6 +68,9 @@ public class Local {
     public void setEmailResponsavel(String emailResponsavel) {
         this.emailResponsavel = emailResponsavel;
     }
-    
-    
+
+    @Override
+    public String toString() {
+        return this.nome;
+    }
 }
