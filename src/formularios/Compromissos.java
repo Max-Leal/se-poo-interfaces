@@ -16,8 +16,23 @@ public class Compromissos extends javax.swing.JFrame {
 
     public Compromissos() {
         initComponents();
+        configurarMascaras();
         carregarCombos();
         preencherTabela();
+    }
+
+    private void configurarMascaras() {
+        try {
+            javax.swing.text.MaskFormatter maskData = new javax.swing.text.MaskFormatter("##/##/####");
+            maskData.setPlaceholderCharacter('_');
+            dataField.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(maskData));
+
+            javax.swing.text.MaskFormatter maskHora = new javax.swing.text.MaskFormatter("##:##");
+            maskHora.setPlaceholderCharacter('_');
+            horaField.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(maskHora));
+        } catch (java.text.ParseException ex) {
+            System.out.println(ex.getMessage());
+        }
     }
 
     private void carregarCombos() {
@@ -81,9 +96,9 @@ public class Compromissos extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         localCombo = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
-        dataField = new javax.swing.JTextField();
+        dataField = new javax.swing.JFormattedTextField();
         jLabel7 = new javax.swing.JLabel();
-        horaField = new javax.swing.JTextField();
+        horaField = new javax.swing.JFormattedTextField();
         jLabel8 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         observacaoArea = new javax.swing.JTextArea();
@@ -101,10 +116,15 @@ public class Compromissos extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cadastro de Compromissos");
 
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel2.setText("Contato:");
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel3.setText("Local:");
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel4.setText("Data:");
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel7.setText("Hora:");
+        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel8.setText("Observação:");
 
         dataField.setToolTipText("Ex: 25/11/2026");
@@ -422,9 +442,9 @@ public class Compromissos extends javax.swing.JFrame {
     private javax.swing.JButton alterarPorId;
     private javax.swing.JButton buscarPorId;
     private javax.swing.JComboBox<Contato> contatoCombo;
-    private javax.swing.JTextField dataField;
+    private javax.swing.JFormattedTextField dataField;
     private javax.swing.JButton deletarPorId;
-    private javax.swing.JTextField horaField;
+    private javax.swing.JFormattedTextField horaField;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

@@ -12,7 +12,18 @@ public class Locais extends javax.swing.JFrame {
 
     public Locais() {
         initComponents();
+        configurarMascaras();
         preencherTabela();
+    }
+
+    private void configurarMascaras() {
+        try {
+            javax.swing.text.MaskFormatter maskCelular = new javax.swing.text.MaskFormatter("(##) #####-####");
+            maskCelular.setPlaceholderCharacter('_');
+            celularRespField.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(maskCelular));
+        } catch (java.text.ParseException ex) {
+            System.out.println(ex.getMessage());
+        }
     }
 
     public void preencherTabela() {
@@ -44,7 +55,7 @@ public class Locais extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         nomeRespField = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
-        celularRespField = new javax.swing.JTextField();
+        celularRespField = new javax.swing.JFormattedTextField();
         jLabel8 = new javax.swing.JLabel();
         emailRespField = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
@@ -61,10 +72,16 @@ public class Locais extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Cadastro de Locais");
 
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel2.setText("Nome:");
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel3.setText("Endereço:");
+        enderecoField.setToolTipText("Ex: Rua Exemplo, 123 - Centro");
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel4.setText("Responsável:");
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel7.setText("Celular Resp.:");
+        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel8.setText("Email Resp.:");
 
         jButton1.setText("Gravar");
@@ -359,7 +376,7 @@ public class Locais extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton alterarPorId;
     private javax.swing.JButton buscarPorId;
-    private javax.swing.JTextField celularRespField;
+    private javax.swing.JFormattedTextField celularRespField;
     private javax.swing.JButton deletarPorId;
     private javax.swing.JTextField emailRespField;
     private javax.swing.JTextField enderecoField;

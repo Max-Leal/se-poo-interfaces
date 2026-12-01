@@ -99,6 +99,7 @@
   <SubComponents>
     <Component class="javax.swing.JLabel" name="jLabel2">
       <Properties>
+        <Property name="horizontalAlignment" type="int" value="4"/>
         <Property name="text" type="java.lang.String" value="Contato:"/>
       </Properties>
     </Component>
@@ -109,6 +110,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel3">
       <Properties>
+        <Property name="horizontalAlignment" type="int" value="4"/>
         <Property name="text" type="java.lang.String" value="Local:"/>
       </Properties>
     </Component>
@@ -119,26 +121,29 @@
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel4">
       <Properties>
+        <Property name="horizontalAlignment" type="int" value="4"/>
         <Property name="text" type="java.lang.String" value="Data:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="dataField">
+    <Component class="javax.swing.JFormattedTextField" name="dataField">
       <Properties>
         <Property name="toolTipText" type="java.lang.String" value="Ex: 25/11/2026"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel7">
       <Properties>
+        <Property name="horizontalAlignment" type="int" value="4"/>
         <Property name="text" type="java.lang.String" value="Hora:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="horaField">
+    <Component class="javax.swing.JFormattedTextField" name="horaField">
       <Properties>
         <Property name="toolTipText" type="java.lang.String" value="Ex: 19:30"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel8">
       <Properties>
+        <Property name="horizontalAlignment" type="int" value="4"/>
         <Property name="text" type="java.lang.String" value="Observação:"/>
       </Properties>
     </Component>

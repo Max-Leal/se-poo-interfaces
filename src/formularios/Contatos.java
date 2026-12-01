@@ -23,8 +23,19 @@ public class Contatos extends javax.swing.JFrame {
      */
     public Contatos() {
         initComponents();
+        configurarMascaras();
         preencherTabela();
 
+    }
+
+    private void configurarMascaras() {
+        try {
+            javax.swing.text.MaskFormatter maskCelular = new javax.swing.text.MaskFormatter("(##) #####-####");
+            maskCelular.setPlaceholderCharacter('_');
+            celularField.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(maskCelular));
+        } catch (java.text.ParseException ex) {
+            System.out.println(ex.getMessage());
+        }
     }
 
     public void preencherTabela() {
@@ -56,7 +67,7 @@ public class Contatos extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         emailField = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        celularField = new javax.swing.JTextField();
+        celularField = new javax.swing.JFormattedTextField();
         jButton1 = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
@@ -68,10 +79,13 @@ public class Contatos extends javax.swing.JFrame {
         deletarPorId = new javax.swing.JButton();
         alterarPorId = new javax.swing.JButton();
 
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel2.setText("Nome:");
 
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel3.setText("Email:");
 
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel4.setText("Celular:");
 
         celularField.addActionListener(new java.awt.event.ActionListener() {
@@ -374,7 +388,7 @@ public class Contatos extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton alterarPorId;
     private javax.swing.JButton buscarPorId;
-    private javax.swing.JTextField celularField;
+    private javax.swing.JFormattedTextField celularField;
     private javax.swing.JButton deletarPorId;
     private javax.swing.JTextField emailField;
     private javax.swing.JButton jButton1;
