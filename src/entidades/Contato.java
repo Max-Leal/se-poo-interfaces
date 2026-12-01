@@ -54,4 +54,9 @@ public class Contato {
         this.celular = celular;
     }
 
+    @Override
+    public String toString() {
+        return this.nome;
+    }
+
 }
